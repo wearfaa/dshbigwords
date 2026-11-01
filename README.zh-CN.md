@@ -12,7 +12,7 @@
 ## 使用
 
 - **落地页** `/`：站点门面——它是什么、能做什么，还有一个可以上手玩的演示，「去全屏播放」按钮直接打开真正的播放页。
-- **编辑器** `/app`：选效果、写内容、挑两个颜色，播放。最近用过的文字和颜色留在这台浏览器里。**控制其他屏幕**把同一块牌子交给遥控流程。
+- **编辑器** `/app`：选效果、写内容、挑两个颜色，播放。「更多设置」里还有字体、动效、大小、倒计时、分页和画在牌子上的二维码；定稿后可以复制成链接，也可以变成二维码让另一块屏扫开。最近用过的文字、颜色和更多设置留在这台浏览器里。**控制其他屏幕**把同一块牌子交给遥控流程。
 - **播放页** `/#…`：展示本身，全屏、无任何控件。分享、收藏、投在屏幕上打开的就是这个链接。（fragment 的存在也是编辑器住在 `/app` 的原因：`/` 上任何 hash 都是播放页。）
 - **文档** `/docs`：参考手册，由 [`docs/REFERENCE.md`](docs/REFERENCE.md) 构建。所有 URL 参数都有记载，生成链接很容易。
 
@@ -71,49 +71,52 @@ services:
 | `SITE_URL` | 你的公开源，如 `https://signs.example.com`。补上 canonical URL、Open Graph/Twitter 卡片、首页 JSON-LD 和 `sitemap.xml`，这些都需要绝对地址。不设则全部省略。 |
 | `NOINDEX` | 设为 `1` 则每个页面加 `noindex`，`robots.txt` 全站禁抓，并去掉 sitemap。用于预发布副本和私有实例。 |
 | `OPERATOR_DOCS` | 追加到 `/docs` 末尾的 Markdown 文件路径，写给你的实例的说明，比如谁在运营、如何举报滥用。相对仓库根。 |
-| `VITE_MQTT_URL` | 遥控功能连接的 MQTT-over-WebSocket 端点（`wss://…`），构建时写进产物。默认用公开实例的 broker；自建 broker 时设置它（见[遥控功能](#遥控功能)）。 |
+| `MQTT_URL` | 遥控功能连接的 MQTT-over-WebSocket 端点（`wss://…`），构建时写进产物。默认用公开实例的 broker；自建 broker 时设置它（见[遥控功能](#遥控功能)）。 |
 
 ### 遥控功能
 
 遥控功能——一台手机通过 MQTT 驱动其他屏幕——需要一个 broker。开箱即用的构建指向公开实例的 broker，其凭证不在本仓库里。要在自己的实例上使用遥控：
 
 1. 跑一个带 WebSocket 监听的 MQTT broker，并为站点建一个用户，比如 [Mosquitto](https://mosquitto.org/) 配置 `listener 1883`、`protocol websockets` 和 `password_file`。
-2. 把 [`src/remote/local_settings.example.ts`](src/remote/local_settings.example.ts) 复制为 `src/remote/local_settings.ts`，填入该用户名和密码。
-3. 构建时设 `VITE_MQTT_URL=wss://your-broker.example.com/mqtt`（Docker 镜像的同名构建参数也可）。
+2. 把 [`src/remote/local_settings.example.js`](src/remote/local_settings.example.js) 复制为 `src/remote/local_settings.js`，填入该用户名和密码。
+3. 构建时设 `MQTT_URL=wss://your-broker.example.com/mqtt`（Docker 镜像的同名构建参数也可）。
 
 播放端会把 broker 地址放进二维码，所以控制端和屏幕跟随的是配对时的 broker，而不是构建里的那个。
 
 ## 开发
 
-需要 Node 22.12+。CI 和 Docker 构建用的是 [`.node-version`](.node-version) 里的 LTS 版本，目前是 24。
+只需要 Node 22.12+，别的什么都不用装。站点是纯 HTML + JavaScript + CSS，没有框架也没有打包器：没有任何依赖要安装，构建（`scripts/build.mjs`）和测试（Node 自带的测试器）从源码 checkout 直接可跑。下面只有浏览器检查这一步需要装包。
 
 ```sh
-npm install
-npm run dev        # 开发服务器
-npm test           # 单元测试（Vitest）
-npm run typecheck
-npm run build      # 静态产物输出到 dist/
-npm run preview    # 在 :4173 提供 dist/
-npm run smoke      # 对 preview 服务器跑浏览器冒烟测试（Playwright）
-npm run clipcheck  # 检查文字墨迹不会被文本区边缘裁切
+npm test            # 单元测试（Node 自带的测试器）
+npm run build       # 静态产物输出到 dist/
+npm run build:site  # 便携离线版输出到 网站/（安卓 App 内嵌的就是它）
+npm run serve       # 在 :4173 提供 dist/
+npm install         # 只为下面的浏览器检查（安装 Playwright）
+npm run smoke       # 对 serve 中的 dist/ 跑浏览器冒烟测试（Playwright + 系统 Chrome）
+npm run clipcheck   # 检查文字墨迹不会被文本区边缘裁切
 ```
 
-GitHub Actions（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）在每次推送到 `main` 和每个 PR 上跑单元测试、构建和冒烟测试。clipcheck 也会跑，但结果不影响构建成败。
+没有带热更新的开发服务器。编辑循环是 `npm run build && npm run serve`（或快捷方式 `npm run dev`）：构建一秒左右，服务器全部 no-cache，重建后刷新页面即是新代码。生成页面直接以 `/src/*.js` 引入源码，多数源码改动连重建都不用——只有页面本身变了才需要。
 
-遥控功能连接的 MQTT broker 的凭证不在仓库里。把 [`src/remote/local_settings.example.ts`](src/remote/local_settings.example.ts) 复制为 `src/remote/local_settings.ts` 并填入用户名、密码后再构建。CI 用占位文件构建。
+GitHub Actions（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）在任何 `npm install` 之前先跑单元测试和两种构建（以此证明它们保持零依赖），再跑冒烟测试，在每次推送到 `main` 和每个 PR 上执行。clipcheck 也会跑，但结果不影响构建成败。
 
-社交分享卡 `public/og.png` 和 `public/apple-touch-icon.png` 由 `npm run og` 用真实播放页渲染并提交（需先跑 `npm run preview`）。改了字体或 favicon 之后重跑一次。
+遥控功能连接的 MQTT broker 的凭证不在仓库里。把 [`src/remote/local_settings.example.js`](src/remote/local_settings.example.js) 复制为 `src/remote/local_settings.js` 并填入用户名、密码后再构建。CI 用占位文件构建。
+
+社交分享卡 `public/og.png` 和 `public/apple-touch-icon.png` 由 `npm run og` 用真实播放页渲染并提交（需先跑 `npm run serve`）。改了字体或 favicon 之后重跑一次。
 
 项目结构：
 
 | 路径 | 用途 |
 |---|---|
 | `src/state/` | fragment 解析/序列化、参数校验与默认值 |
-| `src/render/text.ts` | 内容管线：转义 → 分页 → Markdown → `{countdown}` |
-| `src/render/display.ts` | 播放页、编辑器预览、首页共用的渲染器 |
-| `src/editor/` | 编辑器界面 |
+| `src/render/text.js` | 内容管线：转义 → 分页 → Markdown → `{countdown}` |
+| `src/render/display.js` | 播放页、编辑器预览、首页共用的渲染器 |
+| `src/simple/` | 编辑器（`/app`）：效果、更多设置与分享 |
+| `src/landing/` | 落地页 |
+| `src/vendor/` | qrcode-generator 与 jsQR 的上游构建原样内置 |
 | `docs/REFERENCE.md` | 文档源文件，构建期渲染进 `/docs` |
-| `public/fonts/` | 内置字体及其许可证（`npm run fonts` 重新生成） |
+| `public/fonts/` | 内置字体及其许可证（`npm run fonts` 重新生成；需临时装对应的 `@fontsource` 包） |
 
 ## 许可证
 

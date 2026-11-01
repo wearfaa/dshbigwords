@@ -1,23 +1,21 @@
 # syntax=docker/dockerfile:1
 
+# The build is plain Node with no npm dependencies, so there is no dependency
+# layer to cache: the source is the build context.
 # Base images are pinned by digest; Dependabot proposes updates.
 FROM node:24-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 AS build
 WORKDIR /src
-COPY package.json package-lock.json ./
-# The npm cache survives between builds, so a rebuild with changed
-# dependencies doesn't download every package again.
-RUN --mount=type=cache,target=/root/.npm npm ci
 COPY . .
 # The real MQTT credentials are not in the repository; fall back to the
 # placeholder so a plain `docker compose up --build` works out of the box.
-RUN [ -f src/remote/local_settings.ts ] || cp src/remote/local_settings.example.ts src/remote/local_settings.ts
+RUN [ -f src/remote/local_settings.js ] || cp src/remote/local_settings.example.js src/remote/local_settings.js
 # Optional build settings (see the README), e.g.
 # docker build --build-arg SITE_URL=https://signs.example.com .
 ARG SITE_URL
 ARG NOINDEX
 ARG OPERATOR_DOCS
-ARG VITE_MQTT_URL
-RUN npm run build
+ARG MQTT_URL
+RUN node scripts/build.mjs
 
 # The stock Caddy image, with only the site and its Caddyfile added.
 FROM caddy:2-alpine@sha256:d44355d3c2149dc580ce2cac735955d1c08d3d00882c30489c241aa51a5c10d9

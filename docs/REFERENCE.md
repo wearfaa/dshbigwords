@@ -2,7 +2,7 @@
 
 大字屏 (BIGWORDS) shows a message as large as the screen allows. Everything about the display is in the URL, so sharing the link shares the display. There are no accounts and no backend, and nothing is stored anywhere.
 
-The [editor]({origin}/editor) is the easiest way to make a display. All of the URL parameters are documented here, so generating links is easy too.
+The [composer]({origin}/app) is the easiest way to make a display. All of the URL parameters are documented here, so generating links is easy too.
 
 > **Try it:** [{origin}/#Hello%20World]({origin}/#Hello%20World)
 
@@ -27,20 +27,13 @@ After the `#`:
 
 The **message** is everything before the first unencoded `&`. Each segment after it is a `key=value` **parameter**.
 
-The editor uses the same fragment at a different path:
-
-```
-Viewer:  {origin}/#Hello%20World&anim=pulse
-Editor:  {origin}/editor#Hello%20World&anim=pulse
-```
-
 ### Pages
 
 | Path | What you get |
 |---|---|
-| `/` (no fragment) | Home page with examples |
+| `/` (no fragment) | Landing page |
 | `/#…` (any fragment) | Viewer: fullscreen, no controls |
-| `/editor` | Editor with live preview. Without a fragment it opens a starter message. |
+| `/app` | Composer: pick a look, write, play, and copy or share the link |
 | `/docs` | This reference |
 
 Any non-empty fragment opens the viewer, even with no message. [`{origin}/#&bg=ff0000`]({origin}/#&bg=ff0000) is a solid red screen.
@@ -60,9 +53,9 @@ Use standard percent-encoding.
 | `{` `}` | `%7B` `%7D` | Optional |
 | `\` | `%5C` | Optional |
 
-You can type spaces and emoji into the address bar as they are. The browser encodes them, and a link copied from the address bar has them encoded. New lines, `&`, `#` and `%` in the message always have to be written encoded. The editor always produces fully encoded URLs.
+You can type spaces and emoji into the address bar as they are. The browser encodes them, and a link copied from the address bar has them encoded. New lines, `&`, `#` and `%` in the message always have to be written encoded. The composer always produces fully encoded URLs.
 
-Messaging apps and other tools that turn URLs into links usually stop the link before punctuation at the very end, so `#Hello!` gets linked as `#Hello`. Encode punctuation at the end of a URL, such as `!` as `%21` or `.` as `%2E`. The editor does this for you.
+Messaging apps and other tools that turn URLs into links usually stop the link before punctuation at the very end, so `#Hello!` gets linked as `#Hello`. Encode punctuation at the end of a URL, such as `!` as `%21` or `.` as `%2E`. The composer does this for you.
 
 ## Parameters
 
@@ -223,9 +216,7 @@ The three-value form isn't supported. Each value must be below 50.
 
 ## Display ratio
 
-Without `ratio`, the message fills the screen. With `ratio=W:H` it's drawn in a centered region of that shape, with the background color filling the rest. Useful for matching a projector or a video frame.
-
-The editor also accepts a width × height in pixels and turns it into a ratio (1920 × 1080 → `16:9`). Only the ratio goes in the URL.
+Without `ratio`, the message fills the screen. With `ratio=W:H` it's drawn in a centered region of that shape, with the background color filling the rest. Useful for matching a projector or a video frame. `ratio=16:9` is the same as a 1920×1080 frame; only the ratio goes in the URL. The composer has no ratio control, so set this one by hand.
 
 ## Countdown
 
@@ -233,7 +224,7 @@ There are two kinds: `until` counts down to a date and time, and `timer` counts 
 
 ### Until a date and time
 
-Set `until` to an ISO 8601 date and time. The time is the **viewing device's local time**, unless you add a zone such as `Z` or `+02:00`. The editor's date picker takes the time in your own time zone and writes it to the URL in UTC (with `Z`), so the countdown ends at the same moment everywhere.
+Set `until` to an ISO 8601 date and time. The time is the **viewing device's local time**, unless you add a zone such as `Z` or `+02:00`. The composer's date picker takes the time in your own time zone and writes it to the URL in UTC (with `Z`), so the countdown ends at the same moment everywhere.
 
 ### For a length of time
 
@@ -251,7 +242,7 @@ Use any of `d`, `h`, `m` and `s`, in any order, with no spaces. Amounts add up a
 
 [`{origin}/#Break%20ends%20in%0A{countdown}&timer=15m&zero=Back%20to%20work!`]({origin}/#Break%20ends%20in%0A{countdown}&timer=15m&zero=Back%20to%20work!)
 
-**`until` and `timer` can't be used together.** If a link has both, the one that comes first is used and the other is ignored. The editor shows one at a time: pick **Countdown** or **Timer** at the top of its Countdown or timer section.
+**`until` and `timer` can't be used together.** If a link has both, the one that comes first is used and the other is ignored. The composer shows one at a time: pick **定时长** or **到时刻**.
 
 ### Format and zero
 
@@ -276,7 +267,7 @@ Separate slides with `||`. All slides share every setting; each is fitted on its
 
 [`{origin}/#Welcome!||Doors%20open%20in%0A{countdown}||Enjoy%20the%20show&until=2027-01-01T19:00:00&interval=8`]({origin}/#Welcome!||Doors%20open%20in%0A{countdown}||Enjoy%20the%20show&until=2027-01-01T19:00:00&interval=8)
 
-The editor counts the URL's characters and warns as it nears about 2,000. Some messaging apps, email clients and proxies cut off longer links.
+Long links can be cut off by some messaging apps, email clients and proxies. Keep the message short when a link has to survive one of them.
 
 ## Wall
 
@@ -324,7 +315,7 @@ The flight is about 8–15 seconds depending on how many screens there are. Each
 | [Location](#location) | `geo:` | Opens a maps app (Android) |
 | [Plain text](#plain-text) | Anything else | Shows the text |
 
-The editor's **QR code** section has a form for each type and writes the URL for you. If you build one yourself, [encode](#encoding) the `qr` value like the rest of the URL, with `%26` for `&`.
+The composer's **二维码** section builds a link, Wi-Fi, phone or text code for you. The other types are written by hand: encode the `qr` value like the rest of the URL, with `%26` for `&`.
 
 ### Placement and size
 
@@ -428,33 +419,34 @@ Any value that isn't one of the above, such as `qr=Table%2012`, goes in the code
 | `full` | Fits inside the display, letterboxed; text on top |
 | `above` / `below` | Placed above or below the text, which fits into the space left |
 
-The image loads straight from its host, which is never told which page asked for it. Like any image on the web, the host does see the viewing device's IP address and browser, and with `refresh` it sees a request every time the page reloads. Some hosts refuse to serve images to other sites, so an image that opens fine in its own tab can still fail here. If an image fails, the viewer leaves it out and the editor shows a warning.
+The image loads straight from its host, which is never told which page asked for it. Like any image on the web, the host does see the viewing device's IP address and browser, and with `refresh` it sees a request every time the page reloads. Some hosts refuse to serve images to other sites, so an image that opens fine in its own tab can still fail here. If an image fails, the viewer leaves it out.
 
 `refresh=N` reloads the page every N seconds. It's only useful when the image URL points at something that changes, such as a webcam snapshot.
 
 ## Viewer behavior
 
 - **Screen wake:** with `wake=on` (the default) the viewer asks the browser to keep the screen on. It asks again whenever the tab becomes visible. Browsers without support ignore it.
-- **Fullscreen:** on phones and tablets the viewer asks the browser for true fullscreen, hiding its own bars so the sign owns the whole screen. Opening playback from this site (the landing page or the editors) enters fullscreen immediately; a playback link opened in a fresh tab enters it on the first tap. While playing, a double-tap toggles fullscreen, and the system back gesture leaves playback. On desktop the viewer never asks; use your browser's or kiosk's own fullscreen mode, and double-click or Esc leaves playback.
+- **Fullscreen:** on phones and tablets the viewer asks the browser for true fullscreen, hiding its own bars so the sign owns the whole screen. Opening playback from this site (the landing page or the composer) enters fullscreen immediately; a playback link opened in a fresh tab enters it on the first tap. While playing, a double-tap toggles fullscreen, and the system back gesture leaves playback. On desktop the viewer never asks; use your browser's or kiosk's own fullscreen mode, and double-click or Esc leaves playback.
 - **Tab title:** always `大字屏`, whatever the message.
 - **Errors:** never shown. Bad parameters use defaults; failed images are left out.
 
-## The editor
+## The composer
 
-The editor shows a live preview that renders exactly what the viewer shows, plus controls for every parameter.
+[`/app`]({origin}/app) is the ordinary way in. It shows a live preview that renders exactly what the viewer shows.
 
-- The address bar always mirrors the current state, without filling your history.
-- Editing the fragment in the address bar updates the controls.
-- **Copy URL** copies the viewer URL (the same fragment without `/editor`). **Open viewer** opens it in a new tab. The QR button next to the URL shows it as a QR code, so a phone or tablet can scan it to open the display.
-- Parameters left at their defaults are dropped from the URL to keep it short.
+- **Effect, words and two colors** are on the first screen. Recent words, colors and settings stay in this browser.
+- **更多设置** folds out font, motion and speed, text size, a countdown (timer or deadline, plus what happens at zero), seconds per slide, and a QR code drawn on the sign (link, Wi-Fi, phone or text).
+- **复制链接** copies the viewer URL for this sign. **分享二维码** shows that URL as a QR code, so another screen can scan it and open the same display.
+- Choices are remembered on this device. Parameters left at their defaults are dropped from the URL to keep it short.
+- Every parameter can still be written by hand; the tables above are the full reference.
 
 ## Privacy
 
-The message and settings live only in the URL fragment, which browsers do not send to servers. The site's own code adds no analytics, cookies or tracking. A site that hosts it may add analytics of its own: check that site's notes, which may follow at the end of this page, or its privacy policy.
+The message and settings live in the URL fragment, which browsers do not send to servers, and in this browser's local storage so the composer can bring them back. Nothing is uploaded. The site's own code adds no analytics, cookies or tracking. A site that hosts it may add analytics of its own: check that site's notes, which may follow at the end of this page, or its privacy policy.
 
 ## Self-hosting
 
-The build is a folder of static files. Any static host works if it serves `index.html` for `/`, `editor.html` for `/editor`, `docs.html` for `/docs`, and `404.html` with status 404 for any other path. Set `SITE_URL` to your own origin when building (for example `SITE_URL=https://bigwords.cn npm run build`) to add canonical URLs, social cards and a sitemap. A Docker image based on Caddy is included in the [repository](https://github.com/mdview2026/bigwords):
+The build is a folder of static files. Any static host works if it serves `index.html` for `/`, `app.html` for `/app`, `docs.html` for `/docs`, and `404.html` with status 404 for any other path. Set `SITE_URL` to your own origin when building (for example `SITE_URL=https://bigwords.cn npm run build`) to add canonical URLs, social cards and a sitemap. A Docker image based on Caddy is included in the [repository](https://github.com/mdview2026/bigwords):
 
 ```
 docker compose up -d --build

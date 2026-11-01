@@ -20,13 +20,19 @@ that file ships next to the fonts in the build output.
 | JetBrains Mono | https://github.com/JetBrains/JetBrainsMono | SIL Open Font License 1.1 |
 | Caveat | https://github.com/googlefonts/caveat | SIL Open Font License 1.1 |
 
-To update the fonts, bump the `@fontsource/*` dev dependencies and run
+To update a font family, install its `@fontsource/*` package temporarily
+(`npm install @fontsource/inter`, no package.json change needed) and run
 `npm run fonts`.
 
 ## JavaScript
 
-| Package | License |
-|---|---|
-| [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase | MIT |
+The libraries are vendored into the repository, so no package manager is
+involved at build time.
+
+| Library | Where | License |
+|---|---|---|
+| [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase | `src/vendor/qrcode-generator.js` (upstream ESM build) | MIT |
+| [jsQR](https://github.com/cozmo/jsQR) by Cosmo Wolfe | `src/vendor/jsqr.js` (UMD build wrapped for ESM import) | Apache License 2.0 |
+| [marked](https://github.com/markedjs/marked) by Christopher Jeffrey | `scripts/vendor/marked.esm.js` (upstream ESM build; build-time only, not shipped) | MIT |
 
 "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.

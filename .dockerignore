@@ -1,5 +1,8 @@
+.git
 node_modules
 dist
-.git
+网站
+android
+tmp
 test-results
 *.log

@@ -285,7 +285,8 @@ body.page-quick {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
   margin-top: -4px;
 }
 .quick-note {
@@ -308,6 +309,290 @@ body.page-quick {
 }
 .quick-player-link:hover {
   color: var(--fg);
+}
+
+/* 更多设置: the viewer's other powers, folded away until asked for, so the
+   first screen still asks one question. */
+.quick-more {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg-2);
+}
+.quick-more > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.quick-more > summary::-webkit-details-marker {
+  display: none;
+}
+.quick-more > summary:focus-visible {
+  outline: 2px solid var(--accent-edge);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+.quick-more > summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  margin-left: auto;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+.quick-more[open] > summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+.quick-more-hint {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.quick-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+}
+.quick-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: thin;
+}
+.quick-chip {
+  flex: 0 0 auto;
+  min-height: 32px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-3);
+  color: var(--fg);
+  font: 12px/1.2 var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.quick-chip:hover {
+  border-color: var(--muted);
+}
+.quick-chip:focus-visible {
+  outline: 2px solid var(--accent-edge);
+  outline-offset: 1px;
+}
+.quick-chip[aria-pressed='true'] {
+  border-color: var(--accent-edge);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.quick-font {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+.quick-font-sample {
+  font-size: 16px;
+  line-height: 1.25;
+}
+.quick-font-name {
+  color: var(--muted);
+  font-size: 11px;
+}
+.quick-font[aria-pressed='true'] .quick-font-name {
+  color: inherit;
+  opacity: 0.75;
+}
+.quick-sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+.quick-sub.is-on {
+  color: var(--accent-edge);
+  font-weight: 700;
+}
+.quick-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quick-input {
+  flex: 1 1 120px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.3 var(--sans);
+}
+.quick-input:focus {
+  outline: 2px solid var(--accent-edge);
+  border-color: transparent;
+}
+.quick-select {
+  flex: 0 1 auto;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.3 var(--sans);
+}
+.quick-select:focus-visible {
+  outline: 2px solid var(--accent-edge);
+}
+.quick-range {
+  flex: 1 1 120px;
+  min-width: 90px;
+  max-width: 280px;
+  accent-color: var(--accent);
+}
+.quick-unit {
+  color: var(--muted);
+  font-size: 12px;
+}
+.quick-mini {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 11px/1.5 var(--sans);
+  cursor: pointer;
+}
+.quick-mini:hover {
+  border-color: var(--muted);
+  color: var(--fg);
+}
+.quick-mini:focus-visible {
+  outline: 2px solid var(--accent-edge);
+  outline-offset: 1px;
+}
+.quick-tip {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.quick-tip.is-warn {
+  color: var(--warn);
+}
+.quick-timer {
+  flex: 0 1 84px;
+}
+.quick-interval {
+  flex: 0 1 96px;
+}
+.quick-cd-until .quick-input {
+  flex: 1 1 100%;
+}
+.quick-qr-wifi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quick-qr-wifi .quick-qr-ssid {
+  flex: 1 1 140px;
+}
+.quick-qr-wifi .quick-qr-pass {
+  flex: 1 1 110px;
+}
+.quick-qr-wifi .quick-select {
+  flex: 0 0 auto;
+}
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 2px 12px;
+}
+.quick-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.quick-link:hover {
+  color: var(--fg);
+}
+
+/* Share QR: the sign's own link, so a second screen opens the same sign. */
+.quick-share-dialog {
+  width: min(340px, calc(100vw - 32px));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 18px 18px;
+  background: var(--bg-2);
+  color: var(--fg);
+}
+.quick-share-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+.quick-share-dialog h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.quick-share-code {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.quick-share-code svg {
+  display: block;
+  width: 200px;
+  height: auto;
+  border-radius: 8px;
+}
+.quick-share-long {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+.quick-share-url {
+  flex: none;
+  width: 100%;
+  font-size: 12px;
+}
+.quick-share-note {
+  margin: 8px 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.quick-share-actions {
+  display: flex;
+  gap: 8px;
+}
+.quick-share-actions .btn {
+  flex: 1;
+  min-height: 44px;
 }
 
 /* The sheet behind 控制其他屏幕: the four device directions, kept off the
@@ -998,6 +1283,12 @@ body.studio-typing .studio-screen {
   .quick-effect {
     width: calc((100% - 32px) / 5);
   }
+  /* Same for the 更多设置 rails: no reason to scroll sideways with room to spare. */
+  .quick-fonts,
+  .quick-anims {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
 }
 
 @media (max-width: 899px) {
@@ -1059,6 +1350,9 @@ body.studio-typing .studio-screen {
   }
   .quick-foot {
     padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+  .quick-more-hint {
+    display: none;
   }
 }
 

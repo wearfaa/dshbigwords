@@ -304,11 +304,18 @@
 .lp .lp-chip {
   padding: 9px 20px;
   border-radius: 999px;
+  font-family: inherit;
   font-size: 14.5px; font-weight: 700; letter-spacing: .02em;
   white-space: nowrap;
   background: var(--cbg); color: var(--cfg);
   border: 1px solid rgba(255, 255, 255, .07);
+  cursor: pointer;
+  transition: transform .14s ease;
 }
+/* 跑马灯在动，悬停暂停在 .lp-ticker 上；这里只给按键反馈。 */
+.lp .lp-chip:hover { transform: translateY(-1px); }
+.lp .lp-chip:focus-visible { outline: 2px solid var(--cfg); outline-offset: 2px; }
+.lp .lp-chip:active { transform: scale(.95); }
 
 /* ---------- 区块骨架 ---------- */
 .lp .lp-section { padding-block: clamp(72px, 9vw, 118px); }

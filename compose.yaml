@@ -7,6 +7,7 @@ services:
       #   SITE_URL: https://signs.example.com
       #   NOINDEX: "1"
       #   OPERATOR_DOCS: operator.md
+      #   MQTT_URL: wss://your-broker.example.com/mqtt
     image: bigwords-page
     restart: unless-stopped
     # No ports are published. Your reverse proxy reaches the container on

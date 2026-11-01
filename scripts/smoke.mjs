@@ -48,7 +48,7 @@ const blockInfo = () =>
 await page.goto(BASE + '/');
 await settle();
 check('landing renders', (await page.locator('.lp-hero-title').count()) === 1 && (await page.locator('.lp-card').count()) === 7);
-check('landing title', (await page.title()) === '大字屏 BIGWORDS — 把一句话，铺满整块屏幕', await page.title());
+check('landing title', (await page.title()) === '大字屏 BIGWORDS — 全屏大字工具，把一句话铺满整块屏幕', await page.title());
 check('landing case tiles link to displays', (await page.locator('.lp-case').first().getAttribute('href') ?? '').includes('#'));
 const landingApk = await page.locator('.lp-download-actions a[href$=".apk"]').getAttribute('href');
 check('landing APK link is versioned', /\/bigwords_\d+\.\d+\.\d+\.apk$/.test(landingApk ?? ''), landingApk ?? '');
@@ -57,6 +57,20 @@ await page.locator('#lpDemoInput').fill('生日快乐');
 await page.locator('.lp-swatch').nth(4).click();
 const demoHref = await page.locator('#lpDemoPlay').getAttribute('href');
 check('demo play link tracks input and scheme', decodeURIComponent(demoHref ?? '').includes('生日快乐') && demoHref.includes('bg=f9d5e5'), demoHref);
+// The ticker's chips are one-tap presets for the demo.
+const chipTag = await page.locator('.lp-chip').first().evaluate((el) => el.tagName);
+check('ticker chips are buttons', chipTag === 'BUTTON', chipTag);
+// Hovering the (static) ticker container pauses the marquee, so the chip
+// stops moving and the click can land on it — exactly what a reader does.
+await page.hover('.lp-ticker');
+await page.locator('.lp-chip').nth(1).click();
+const chipInput = await page.locator('#lpDemoInput').inputValue();
+const chipHref = await page.locator('#lpDemoPlay').getAttribute('href');
+const chipBg = await page.locator('#lpDemoScreen').evaluate((el) => el.style.backgroundColor);
+check('ticker chip applies its words and colors to the demo', chipInput === 'ON AIR' && (chipHref ?? '').includes('bg=b00020&fg=ffffff') && chipBg === 'rgb(176, 0, 32)', `${chipInput} | ${chipHref} | ${chipBg}`);
+await page.locator('.lp-swatch').nth(0).click();
+const backHref = await page.locator('#lpDemoPlay').getAttribute('href');
+check('a swatch takes the demo back from the chip', (backHref ?? '').includes('bg=111111') && (await page.locator('.lp-swatch[aria-checked="true"]').count()) === 1, backHref ?? '');
 await shot('landing');
 await page.setViewportSize({ width: 375, height: 667 });
 const landingMobile = await page.evaluate(() => {
@@ -72,6 +86,13 @@ await settle();
 check('app renders the composer', (await page.locator('.quick-effect').count()) === 15);
 check('composer has a live preview', (await page.locator('.quick-stage .bw-block').count()) > 0);
 check('composer starts with sample words', (await page.locator('.quick-text').inputValue()) === '说大一点');
+// A tap right after typing must not be swallowed by the history row appearing
+// under the finger when the field loses focus.
+await page.locator('.quick-text').fill('打字后马上点');
+await page.locator('.quick-more > summary').click();
+check('tap after typing opens 更多设置', await page.locator('.quick-fonts').isVisible());
+await page.locator('.quick-more > summary').click();
+await page.locator('.quick-text').fill('说大一点');
 check('composer play button is ready', await page.locator('.quick-play').isEnabled());
 const quickVersion = await page.locator('.quick-version').textContent();
 check('composer shows the running version', /^v\d+\.\d+\.\d+$/.test(quickVersion), quickVersion);
@@ -107,7 +128,14 @@ check(
   (await page.locator('.quick-connect-option[data-connect="control-scan"]').isDisabled()) &&
     (await page.locator('.quick-connect-option[data-connect="player-show"]').isEnabled()),
 );
-check('empty words explains the control limit', await page.locator('.quick-connect-note').isVisible());
+await page.locator('.quick-connect-close').click();
+// The controller half is the one that needs words, so its own note explains it.
+await page.locator('.quick-remote').click();
+check(
+  'empty words explains the control limit',
+  (await page.locator('.quick-connect-option[data-connect="control-scan"]').isDisabled()) &&
+    (await page.locator('.quick-connect-note').isVisible()),
+);
 await page.locator('.quick-connect-close').click();
 
 // Words, colors, and their histories.
@@ -130,6 +158,56 @@ check('composer returns with the last words', (await page.locator('.quick-text')
 check('recent words are selectable', (await page.locator('.quick-history-chip').first().textContent()) === '你好 首页');
 check('recent colors are selectable', (await page.locator('.quick-swatch-note').first().textContent()) === '最近');
 
+// 更多设置: the landing page promises fonts, motion, countdowns, slides and QR
+// codes; the composer folds them away but builds them into the same link.
+await page.locator('.quick-more > summary').click();
+check('extra settings open', await page.locator('.quick-fonts').isVisible());
+await page.locator('.quick-font[data-font="1"]').click();
+await page.locator('.quick-cd-mode[data-cd="timer"]').click();
+await page.locator('.quick-timer-preset[data-timer="15m"]').click();
+await page.locator('.quick-qr-kind').selectOption('text');
+await page.locator('.quick-qr-text').fill('桌号 4');
+await settle(500);
+check('font choice is applied', (await page.locator('.quick-font-current').textContent()).includes('Inter'));
+check('countdown ticks in the preview', (await page.locator('.quick-stage .bw-cd').count()) > 0);
+check('QR code drawn on the preview', (await page.locator('.quick-stage .bw-qr svg').count()) === 1);
+await page.locator('.quick-share-copy').click();
+await settle(200);
+const signLink = decodeURIComponent(await page.evaluate(() => navigator.clipboard.readText()));
+check(
+  'copied link carries the settings',
+  /font=1/.test(signLink) && /timer=15m/.test(signLink) && signLink.includes('qr=桌号 4'),
+  signLink,
+);
+await page.locator('.quick-share-qr').click();
+await settle(400);
+check('share dialog shows the sign QR', (await page.locator('.quick-share-dialog .quick-share-code svg').count()) === 1);
+await page.locator('.quick-share-dialog .btn:not(.btn-primary)').click();
+
+// The same sign reaches the controller console, 更多设置 included.
+await page.locator('.quick-remote').click();
+await page.locator('.quick-connect-option[data-connect="control-scan"]').click();
+await page.locator('.console').waitFor();
+// The preview is painted right after the console mounts; wait for its QR
+// instead of racing the first frame.
+const previewQr = await page
+  .locator('.console-preview .bw-qr svg')
+  .waitFor({ timeout: 4000 })
+  .then(() => true, () => false);
+const previewCd = (await page.locator('.console-preview .bw-cd').count()) === 1;
+check(
+  'console preview keeps 更多设置',
+  previewQr && previewCd,
+  previewQr && previewCd ? '' : previewQr ? 'countdown missing' : 'QR missing',
+);
+
+// Start the remote leg from a clean composer.
+await page.evaluate(() => localStorage.clear());
+await page.goto(BASE + '/app');
+await page.locator('.quick-text').fill('你好 首页');
+await page.locator('.quick-text').blur();
+await settle();
+
 // The remote entry hands the same sign to the controller console, so nothing
 // has to be set up twice and there are no next/previous steps.
 await page.locator('.quick-remote').click();
@@ -145,6 +223,17 @@ check(
 );
 check('console has no step-through buttons', (await page.locator('button:has-text("下一步"), button:has-text("上一步")').count()) === 0);
 check('console play waits for a screen', await page.locator('.console-play-btn').isDisabled());
+check(
+  '修改内容 leads back to the composer',
+  (await page.locator('.console-preview-foot a').getAttribute('href')) === '/app',
+);
+await page.locator('.console-preview-foot a').click();
+await settle();
+check(
+  '修改内容 lands on the composer with the words',
+  new URL(page.url()).pathname === '/app' && (await page.locator('.quick-text').inputValue()) === '你好 首页',
+  page.url(),
+);
 
 // Viewer: plain text fits
 await page.goto(BASE + '/#Hello%20World');
@@ -378,7 +467,19 @@ for (const [path, canonical] of [['/', '/'], ['/docs', '/docs'], ['/#Hello', '/'
   check(`metadata ${path}`, urls && !!meta.description && meta.titles === 1, JSON.stringify(meta));
 }
 const jsonLd = await page.request.get(BASE + '/').then((r) => r.text()).then((html) => html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1]);
-check(SITE ? 'home JSON-LD parses' : 'no JSON-LD without SITE_URL', SITE ? (() => { try { return JSON.parse(jsonLd)['@graph'].length === 2; } catch { return false; } })() : jsonLd === undefined);
+check(
+  SITE ? 'home JSON-LD parses' : 'no JSON-LD without SITE_URL',
+  SITE
+    ? (() => {
+        try {
+          const graph = JSON.parse(jsonLd)['@graph'];
+          return Array.isArray(graph) && graph.length >= 2 && graph.some((node) => node['@type'] === 'FAQPage');
+        } catch {
+          return false;
+        }
+      })()
+    : jsonLd === undefined,
+);
 for (const path of ['/robots.txt', '/og.png', '/apple-touch-icon.png']) {
   check(`${path} served`, (await page.request.get(BASE + path)).ok());
 }
@@ -419,6 +520,7 @@ await noJsPage.goto(BASE + '/app');
 check(
   'composer prerendered without JS',
   (await noJsPage.locator('.quick-effect').count()) === 15 &&
+    (await noJsPage.locator('.quick-more .quick-font').count()) === 7 &&
     (await noJsPage.locator('.quick-text').inputValue()) === '说大一点' &&
     /^v\d+\.\d+\.\d+$/.test((await noJsPage.locator('.quick-version').textContent())),
 );
