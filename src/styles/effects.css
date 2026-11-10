@@ -124,6 +124,8 @@
   padding: 16px 0 28px;
   color: var(--ep-muted); font-size: 13px;
 }
+.ep .ep-footer-bottom a { color: inherit; text-decoration: none; }
+.ep .ep-footer-bottom a:hover { color: var(--ep-fg); }
 @media (max-width: 720px) {
   .ep .ep-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }

@@ -630,6 +630,8 @@
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
 }
 .lp .lp-footer-bottom p { font-size: 13px; color: var(--lp-muted); }
+.lp .lp-footer-bottom a { color: inherit; text-decoration: none; }
+.lp .lp-footer-bottom a:hover { color: var(--lp-accent); }
 
 /* ---------- 滚动显现：只有 JS 挂上 lp-ready 后才隐藏初始态，
      预渲染/无 JS 视图始终完整可见 ---------- */

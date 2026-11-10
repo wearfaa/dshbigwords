@@ -7,7 +7,7 @@
 // .lp: the portable build concatenates all page styles into one file, and the
 // landing must not leak into (or inherit from) the app pages.
 import { sitePath } from '../paths.js';
-import { apkUrl } from '../pages.js';
+import { apkUrl, ICP_NUMBER, ICP_URL } from '../pages.js';
 import { qrPathData } from '../render/qr.js';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** The link the hero demo's 「去全屏播放」 button opens: the same scrolling
@@ -206,7 +206,7 @@ export function landingMarkup(version) {
         '<a href="https://github.com/mdview2026/bigwords/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>' +
         '<a href="https://github.com/mdview2026/bigwords#self-hosting" target="_blank" rel="noopener">自部署指南</a></nav>' +
         '</div>' +
-        `<div class="lp-footer-bottom"><p>© 2026 大字屏 BIGWORDS · v${esc(version)}</p><p>MIT 开源 · 内置字体各自遵循其开源许可</p></div>` +
+        `<div class="lp-footer-bottom"><p>© 2026 大字屏 BIGWORDS · v${esc(version)}</p><p>MIT 开源 · 内置字体各自遵循其开源许可 · <a href="${esc(ICP_URL)}" target="_blank" rel="noopener">${esc(ICP_NUMBER)}</a></p></div>` +
         '</div></footer>' +
         '</div>');
 }
