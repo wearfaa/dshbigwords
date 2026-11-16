@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Master vector for the "大字屏" launcher icon (legacy / full-bleed form).
+     108 viewBox matches the VectorDrawable so geometry stays in sync with
+     res/mipmap-anydpi/ic_launcher.xml. Strokes, not glyphs: round caps keep
+     every edge smooth at any size. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <rect width="108" height="108" rx="18" ry="18" fill="#B00020" />
+  <g fill="none" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="round">
+    <path d="M24,35 L79,35" />
+    <path d="M52,15.5 L25,82" />
+    <path d="M44,35 L83,86.5" />
+  </g>
+</svg>

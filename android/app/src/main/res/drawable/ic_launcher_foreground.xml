@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon foreground: the white "da" glyph, three round-cap strokes
+     (horizontal, left-falling, right-falling) so no font is needed. Sized
+     deliberately large: farthest stroke end plus cap reaches ~35dp from the
+     center, inside the 72dp visible circle, so common squircle/rounded masks
+     keep it intact (a strict circle mask may shave <1dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M32.5,40 L72.5,40 M52,26 L33.5,72.5 M46.5,40 L73.5,75"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>

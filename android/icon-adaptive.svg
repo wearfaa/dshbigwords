@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive-icon foreground (transparent background, launcher supplies the
+     red #B00020 layer and the mask). Same glyph as icon.svg, scaled to the
+     72dp visible area of the 108dp canvas. Geometry matches
+     res/drawable/ic_launcher_foreground.xml. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round">
+    <path d="M32.5,40 L72.5,40" />
+    <path d="M52,26 L33.5,72.5" />
+    <path d="M46.5,40 L73.5,75" />
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legacy launchers (API &lt; 26) show the drawable as-is, so this fallback
+     carries its own red rounded square. Same glyph as the adaptive
+     foreground, drawn full size (fills almost the whole 108dp canvas). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#B00020"
+        android:pathData="M18,0 L90,0 A18,18 0 0 1 108,18 L108,90 A18,18 0 0 1 90,108 L18,108 A18,18 0 0 1 0,90 L0,18 A18,18 0 0 1 18,0 Z" />
+    <path
+        android:pathData="M24,35 L79,35 M52,15.5 L25,82 M44,35 L83,86.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="11.5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+</vector>

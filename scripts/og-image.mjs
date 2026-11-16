@@ -20,7 +20,9 @@ await card.screenshot({ path: 'public/og.png' });
 
 // iOS rounds the corners itself, so the icon is a full square.
 const icon = await browser.newPage({ viewport: { width: 180, height: 180 } });
-await icon.setContent(`<style>html,body{margin:0}svg{display:block;width:180px;height:180px}</style>${readFileSync('public/favicon.svg', 'utf8').replace(/ rx="\d+"/, '')}`);
+// Drop the rounded corners: iOS applies its own mask to touch icons.
+const square = readFileSync('public/favicon.svg', 'utf8').replace(/\s+rx="[^"]*"/g, '').replace(/\s+ry="[^"]*"/g, '');
+await icon.setContent(`<style>html,body{margin:0}svg{display:block;width:180px;height:180px}</style>${square}`);
 await icon.screenshot({ path: 'public/apple-touch-icon.png' });
 
 await browser.close();
