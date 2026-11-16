@@ -295,6 +295,7 @@ body.page-quick {
   font-size: 12px;
   line-height: 1.4;
 }
+.quick-note a { color: inherit; }
 .quick-player-link {
   flex: 0 0 auto;
   padding: 0;
