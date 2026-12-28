@@ -11,6 +11,7 @@
   - 原作者：mdview2026 → <https://github.com/mdview2026/bigwords>
   - 修改者：wearfaa → <https://github.com/wearfaa/dshbigwords>
 - 重新打包了修改版 APK：`release/大字屏_v1.5.0_修改版.apk`
+- 删除了原版底部「沪ICP备2026000524号-10」备案号及其链接（含 Docs 页与落地页页脚）；底部说明文字与链接行改为左对齐、自动换行
 
 ## 本修改版仓库
 

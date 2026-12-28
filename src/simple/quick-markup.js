@@ -1,7 +1,6 @@
 import { EFFECTS, effectHex } from './effects.js';
 import { ANIM_CHOICES, COMPOSER_QR_KINDS, COUNTDOWN_MODES, FONT_CHOICES, QR_KIND_LABELS, QR_POS_LABELS, SIZE_MAX, ZERO_MODES, } from './extras.js';
 import { QR_POSITIONS } from '../state/params.js';
-import { ICP_NUMBER, ICP_URL } from '../pages.js';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const chip = (attr, value, label, extra = '') => `<button type="button" class="quick-chip" ${attr}="${esc(value)}" aria-pressed="false"${extra}>${esc(label)}</button>`;
 /**
@@ -153,7 +152,7 @@ export function quickMarkup(version = '') {
         '<button type="button" class="btn quick-remote" title="控制其他屏幕播放；也可以让这块屏幕作为播放端加入">控制其他屏幕</button>' +
         '</div>' +
         '<div class="quick-foot">' +
-        `<p class="quick-note">文字、颜色和更多设置会记在这台设备上 · <a href="${esc(ICP_URL)}" target="_blank" rel="noopener">${esc(ICP_NUMBER)}</a></p>` +
+        '<p class="quick-note">文字、颜色和更多设置会记在这台设备上</p>' +
         '<div class="quick-links">' +
         '<button type="button" class="quick-link quick-share-copy">复制链接</button>' +
         '<button type="button" class="quick-link quick-share-qr">分享二维码</button>' +

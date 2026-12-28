@@ -8,7 +8,6 @@
 // under .ep: the portable build concatenates all page styles into one file,
 // and the showcase must not leak into (or inherit from) the app pages.
 import { composerPath, sitePath } from '../paths.js';
-import { ICP_NUMBER, ICP_URL } from '../pages.js';
 import { qrPathData } from '../render/qr.js';
 import { ANIM_CHOICES, FONT_CHOICES } from '../simple/extras.js';
 import { EFFECTS, effectById, effectFragment, effectHex } from '../simple/effects.js';
@@ -182,7 +181,7 @@ function epFooter(version) {
         '<a href="https://github.com/mdview2026/bigwords/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可</a>' +
         '<a href="https://github.com/mdview2026/bigwords#self-hosting" target="_blank" rel="noopener">自部署指南</a></nav>' +
         '</div>' +
-        `<div class="ep-footer-bottom"><p>© 2026 大字屏 BIGWORDS · v${esc(version)}</p><p>MIT 开源 · 内置字体各自遵循其开源许可 · <a href="${esc(ICP_URL)}" target="_blank" rel="noopener">${esc(ICP_NUMBER)}</a></p></div>` +
+        `<div class="ep-footer-bottom"><p>© 2026 大字屏 BIGWORDS · v${esc(version)}</p><p>MIT 开源 · 内置字体各自遵循其开源许可</p></div>` +
         '</div></footer>');
 }
 /** One card on the overview wall: a real render once it scrolls into view,

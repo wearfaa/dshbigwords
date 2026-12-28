@@ -9,10 +9,6 @@ export const SITE_NAME = '大字屏';
 export const KEYWORDS = '大字屏,全屏大字,滚动字幕,手持弹幕,荧光字幕,LED字幕,弹幕屏,接机牌,应援大字,大字滚动,big text,fullscreen text';
 /** The project's source code, linked from the landing page footer. */
 export const SOURCE_URL = 'https://github.com/mdview2026/bigwords';
-/** The site's ICP filing (沪ICP备…); every public page's footer shows it,
-    linking to the MIIT registry as the filing rules require. */
-export const ICP_NUMBER = '沪ICP备2026000524号-10';
-export const ICP_URL = 'https://beian.miit.gov.cn/';
 /**
  * The Android installer served by bigwords.cn (deploy-bigwords.bat uploads
  * android\dist\bigwords_<VERSION>.apk). The versioned filename is immutable,

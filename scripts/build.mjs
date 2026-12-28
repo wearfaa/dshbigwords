@@ -18,7 +18,7 @@ import { appPage, fillPage, guideRedirect, landingPage, notFoundPage, prerender 
 import { buildInlineBundle } from './lib/inline-graph.mjs';
 import { rewritePortableHrefs } from '../src/paths.js';
 import { EFFECTS } from '../src/simple/effects.js';
-import { EFFECT_PAGES, ICP_NUMBER, ICP_URL, PAGES } from '../src/pages.js';
+import { EFFECT_PAGES, PAGES } from '../src/pages.js';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const portable = process.argv.includes('--portable');
@@ -145,7 +145,7 @@ function buildDeployed() {
     prerender(
       fillPage(template, PAGES.docs, site, noindex),
       cssLinks,
-      `${staticHeader('docs')}<main><article class="docs">${article}<footer class="docs-foot"><a href="${escapeAttr(ICP_URL)}" target="_blank" rel="noopener">${escapeAttr(ICP_NUMBER)}</a></footer></article></main>`,
+      `${staticHeader('docs')}<main><article class="docs">${article}</article></main>`,
       assetBase,
       ' data-prerendered',
     ),
@@ -206,7 +206,7 @@ function buildPortable() {
     'docs.html': prerender(
       fillPage(template, PAGES.docs, '', false),
       cssLinks,
-      `${staticHeader('docs')}<main><article class="docs">${article}<footer class="docs-foot"><a href="${escapeAttr(ICP_URL)}" target="_blank" rel="noopener">${escapeAttr(ICP_NUMBER)}</a></footer></article></main>`,
+      `${staticHeader('docs')}<main><article class="docs">${article}</article></main>`,
       assetBase,
       ' data-prerendered',
     ),
