@@ -158,6 +158,8 @@ export function quickMarkup(version = '') {
         '<button type="button" class="quick-link quick-share-copy">复制链接</button>' +
         '<button type="button" class="quick-link quick-share-qr">分享二维码</button>' +
         '<button type="button" class="quick-link quick-player-link">让这块屏幕播放</button>' +
+        '<a class="quick-link quick-source-link" href="https://github.com/mdview2026/bigwords" rel="noopener">原作者：mdview2026</a>' +
+        '<a class="quick-link quick-source-link" href="https://github.com/wearfaa/dshbigwords" rel="noopener">修改者：wearfaa</a>' +
         '</div>' +
         '</div>' +
         '</section></main>');

@@ -4,6 +4,17 @@
 
 Full-screen text for any screen. Type a message in the composer and it fills the screen, as big as it fits. The whole display lives in the URL, so there's no backend, no accounts and nothing stored on a server. The public instance is <https://bigwords.cn>, which also distributes an Android app that embeds the site as an offline build.
 
+## Modifications (wearfaa fork)
+
+This repository is a modified fork of [mdview2026/bigwords](https://github.com/mdview2026/bigwords). Changes:
+
+- Removed the "下载安装版" (download Android app) button at the top-right of the main screen, along with the QR-code download dialog it opened;
+- Added source-code links at the bottom next to "复制链接 / 分享二维码 / 让这块屏幕播放", pointing to the original author's repository (mdview2026) and this fork (wearfaa);
+- The modified APK is included in this repository at `release/大字屏_v1.5.0_修改版.apk`.
+
+- Original repository: <https://github.com/mdview2026/bigwords> (author: mdview2026)
+- This fork: <https://github.com/wearfaa/dshbigwords> (modifier: wearfaa)
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demo-poster.png">
   <img src="docs/media/demo.gif" width="600" alt="Three example displays: a handwritten &quot;Welcome home, Grandma!&quot; sign, a quiz countdown timer, and a café Wi-Fi password with a QR code.">

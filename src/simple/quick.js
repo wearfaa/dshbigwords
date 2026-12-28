@@ -13,7 +13,6 @@ import { APP_VERSION } from '../version.js';
 import { EFFECTS, effectById, effectFragment, effectHex } from './effects.js';
 import { FONT_CHOICES, SIZE_MAX, SIZE_MIN, animLabel, defaultQuickExtras, countdownActive, countdownTarget, extrasForLink, qrCodePayload, } from './extras.js';
 import { phoneLayout } from './phone.js';
-import { openApkDialog } from './apk-dialog.js';
 import { quickMarkup } from './quick-markup.js';
 import { canFullscreen } from '../remote/fullscreen.js';
 import { addColorHistory, addTextHistory, readColorHistory, readQuickDraft, readQuickExtras, readTextHistory, writeQuickDraft, writeQuickExtras, } from './quick-state.js';
@@ -736,18 +735,6 @@ export function mountQuick(app) {
     on(qrText, 'input', onQrText);
     on(qrPos, 'change', onQrPos);
     on(qrSize, 'input', onQrSize);
-    // The header's installer download: show the QR dialog instead of leaving
-    // the page (a plain download would also work - the href is the APK).
-    const onAppClick = (event) => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-            return;
-        const target = event.target;
-        if (!target?.closest?.('a[data-apk]'))
-            return;
-        event.preventDefault();
-        void openApkDialog();
-    };
-    app.addEventListener('click', onAppClick);
     paintEffects();
     paintTextHistory();
     paintSwatches();
@@ -767,7 +754,6 @@ export function mountQuick(app) {
             playerLink.removeEventListener('click', openPlayer);
             copyBtn.removeEventListener('click', onCopy);
             shareBtn.removeEventListener('click', onShare);
-            app.removeEventListener('click', onAppClick);
             for (const off of listeners)
                 off();
             if (dialog?.open)

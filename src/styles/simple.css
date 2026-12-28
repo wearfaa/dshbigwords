@@ -885,49 +885,6 @@ body.page-console {
   }
 }
 
-/* Installer download dialog (the header's 下载安装版 button). Same shape as
-   the send dialog below; the QR itself is white regardless of the theme. */
-.apk-dialog {
-  width: min(320px, calc(100vw - 32px));
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 20px 18px 18px;
-  background: var(--bg-2);
-  color: var(--fg);
-  text-align: center;
-}
-.apk-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.45);
-}
-.apk-title {
-  display: block;
-  font-size: 17px;
-  margin: 0 0 14px;
-}
-.apk-qr {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 12px;
-}
-.apk-qr svg {
-  display: block;
-  width: 208px;
-  height: auto;
-  border-radius: 8px;
-}
-.apk-hint {
-  margin: 0 0 16px;
-  color: var(--muted);
-}
-.apk-actions {
-  display: flex;
-  gap: 8px;
-}
-.apk-actions .btn {
-  flex: 1;
-  min-height: 44px;
-}
-
 /* Compose. One screen: preview on top, controls docked underneath. */
 body.page-studio {
   height: 100vh;

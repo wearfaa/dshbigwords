@@ -4,6 +4,17 @@
 
 任何屏幕都能变成大字牌。在编辑器里写一句话，它会自动撑满整块屏幕，能放多大就多大。整块牌子都活在 URL 里——没有后端、没有账号、服务器上不存任何东西。在线实例：<https://bigwords.cn>，那里还提供内嵌离线版网页的 Android 应用。
 
+## 修改说明（wearfaa fork）
+
+本仓库是 [mdview2026/bigwords](https://github.com/mdview2026/bigwords) 的修改版，主要改动：
+
+- 删除了原版主界面右上角的「下载安装版」按钮，以及点击该按钮后弹出的二维码下载弹窗；
+- 在界面底部「复制链接 / 分享二维码 / 让这块屏幕播放」旁新增了软件源码链接，分别指向原作者仓库（mdview2026）和本修改版仓库（wearfaa）；
+- 修改版 APK 已放在本仓库 `release/` 目录下：`release/大字屏_v1.5.0_修改版.apk`。
+
+- 原作者仓库：<https://github.com/mdview2026/bigwords>（作者：mdview2026）
+- 本修改版仓库：<https://github.com/wearfaa/dshbigwords>（修改者：wearfaa）
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/demo-poster.png">
   <img src="docs/media/demo.gif" width="600" alt="三个展示示例：手写体「欢迎回家」牌子、竞答倒计时、带二维码的咖啡馆 Wi-Fi 密码。">
